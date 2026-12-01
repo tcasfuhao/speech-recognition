@@ -60,7 +60,7 @@ The choice is saved with each trained model. Inference reads it automatically, a
 
 ## 2. Extract clips and make splits
 
-Stage 1 writes clips to `<data_root>/processed/splits/wav/` and writes local `metadata.csv` and `skip_metadata.csv` logs. Stage 2 first creates the local 80/10/10 train, development, and test splits, then deterministically shuffles and caps each split at its configured duration target while retaining the final clip that crosses the target. A null target keeps the complete split. The manifests and their configured and retained durations are recorded in `split_summary.json`.
+Stage 1 writes clips to `<clips_dir>/<prep_run_id>/` (by default `<data_root>/processed/splits/<prep_run_id>/`) and writes local `metadata.csv` and `skip_metadata.csv` logs. Manifest `segment_path` values include the run ID, so training and inference should use the configured `clips_dir` as their audio root. Stage 2 first creates the local 80/10/10 train, development, and test splits, then deterministically shuffles and caps each split at its configured duration target while retaining the final clip that crosses the target. A null target keeps the complete split. The manifests and their configured and retained durations are recorded in `split_summary.json`.
 
 ```bash
 python scripts/prepare_asr_training.py --config config/prep/prepare.yaml
