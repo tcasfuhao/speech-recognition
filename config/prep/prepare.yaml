@@ -1,12 +1,13 @@
 # External data. Point annotations_dir at a timestamped normalisation run once
 # data-normalisation has produced it; audio_root remains the original data root.
-data_root: "~/projects/my-projects/asr-models/language-downloads/yonghe-qiang_01"
-annotations_dir: "~/projects/my-projects/asr-models/language-downloads/yonghe-qiang_01/normalised/2026-07-31-17-55-46"
-audio_root: "~/projects/my-projects/asr-models/language-downloads/yonghe-qiang_01"
+# data_root: "~/projects/my-projects/asr-models/language-downloads/yonghe-qiang_01"
+
+annotations_dir: "~/projects/my-projects/asr-models/language-downloads/japhug_01/japhug-tshendzin-16k-16/normalised/2026-10-15-15-03-29"
+audio_root: "~/projects/my-projects/asr-models/language-downloads/japhug_01/japhug-tshendzin-16k-16/splits/20261015_150447_742208"
 
 # Heavy clips stay with the dataset; auditable manifests stay in this project.
-clips_dir: "~/projects/my-projects/asr-models/language-downloads/yonghe-qiang_01/processed/splits"
-logs_dir: "./logs/prep/yonghe_qiang_01"
+clips_dir: "~/projects/my-projects/asr-models/language-downloads/japhug_01/japhug-tshendzin-16k-16/processed/splits"
+logs_dir: "./logs/prep/japhug_01"
 
 # Tier selection
 include_tier_regex: null # What tiers from the files do you want to specifically include, and only those will be included.
