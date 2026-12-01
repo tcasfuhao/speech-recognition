@@ -66,7 +66,7 @@ Stage 1 writes clips to `<clips_dir>/<prep_run_id>/` (by default `<data_root>/pr
 python scripts/prepare_asr_training.py --config config/prep/prepare.yaml
 ```
 
-Preparation outputs are immutable timestamped runs. For example, `logs_dir: logs/prep/<dataset>` writes to `logs/prep/<dataset>_<timestamp>/`; an existing directory is never reused. The command prints both its preparation run ID and resolved directory. Set `prep_dir` in a fine-tuning YAML to that exact directory; training then reads `metadata.csv` and `splits/{train,dev,test}.csv` from it. Any `metadata`, `train_csv`, `dev_csv`, or `test_csv` value explicitly set in the YAML overrides its derived path.
+Preparation outputs are immutable timestamped runs. For example, `logs_dir: logs/prep/<dataset>` writes to `logs/prep/<dataset>_<timestamp>/`; an existing log or clip run directory is never reused. The command prints its preparation run ID and resolved log and clip directories. Set `prep_dir` in a fine-tuning YAML to the printed logs directory; training then reads `metadata.csv` and `splits/{train,dev,test}.csv` from it. Set that training config's `audio_root` to the configured `clips_dir`, not the timestamped child. Any `metadata`, `train_csv`, `dev_csv`, or `test_csv` value explicitly set in the YAML overrides its derived path.
 
 Stages can be selected independently:
 
