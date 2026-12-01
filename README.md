@@ -41,8 +41,8 @@ All paths are explicit in YAML configuration. Update the shared root in the conf
 Use Python 3.10 and install the dependencies in `requirements.txt`. For example, with Conda:
 
 ```bash
-conda create -n asr-models python=3.10
-conda activate asr-models
+conda create -n tcas_asr_python3.10 python=3.10
+conda activate tcas_asr_python3.10
 python -m pip install -r requirements.txt
 ```
 
