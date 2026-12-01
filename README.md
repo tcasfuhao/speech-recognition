@@ -10,7 +10,7 @@ The included configurations use an external `data_root` with a layout like this:
 ~.../language-downloads/<language>/
 ├── normalised/<timestamp>/         # produced by ../data-normalisation
 └── processed/
-    ├── splits/wav/                 # extracted clips
+    ├── splits/<prep_run_id>/       # extracted clips for one preparation run
     ├── asr/                        # trained models grouped by model family
     │   ├── mms/<model_timestamp>/
     │   ├── xlsr/<model_timestamp>/
