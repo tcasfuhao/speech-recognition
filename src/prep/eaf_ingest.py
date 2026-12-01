@@ -18,6 +18,8 @@ try:
 except ModuleNotFoundError:  # pragma: no cover - guarded again at ingestion.
     AudioSegment = None
 
+from src.prep.run_paths import validate_prep_run_id
+
 
 DEFAULT_AUDIO_EXTS = {".wav", ".mp3", ".mp4", ".m4a", ".flac"}
 
@@ -27,6 +29,7 @@ class IngestConfig:
     annotations_dir: str
     audio_root: str
     clips_dir: str
+    prep_run_id: str
     include_tier_regex: Optional[str] = None
     exclude_tier_regex: Optional[str] = None
     exclude_annotation_path_regex: Optional[str] = None
@@ -182,8 +185,7 @@ def ingest_eaf_directory(cfg: IngestConfig) -> Tuple[pd.DataFrame, pd.DataFrame]
     annotations_dir = Path(cfg.annotations_dir).expanduser()
     audio_root = Path(cfg.audio_root).expanduser()
     clips_dir = Path(cfg.clips_dir).expanduser()
-    wav_dir = clips_dir / "wav"
-    wav_dir.mkdir(parents=True, exist_ok=True)
+    run_clips_dir = clips_dir / validate_prep_run_id(cfg.prep_run_id)
 
     seg_infos: List[dict] = []
     skip_infos: List[dict] = []
@@ -193,6 +195,7 @@ def ingest_eaf_directory(cfg: IngestConfig) -> Tuple[pd.DataFrame, pd.DataFrame]
     )
     if not eaf_files:
         raise ValueError(f"No .eaf files found under {annotations_dir}")
+    run_clips_dir.mkdir(parents=True, exist_ok=False)
 
     for eaf_path in eaf_files:
         audio_path = find_audio_for_eaf(eaf_path, audio_root, cfg.audio_exts)
@@ -302,7 +305,7 @@ def ingest_eaf_directory(cfg: IngestConfig) -> Tuple[pd.DataFrame, pd.DataFrame]
 
                 tier_slug = slugify_tier(tier_name)
                 seg_name = f"{recording_id}_{tier_slug}_{int(start_ms):07d}_{int(end_ms):07d}.wav"
-                seg_path = wav_dir / seg_name
+                seg_path = run_clips_dir / seg_name
 
                 segment = audio[int(start_ms):int(end_ms)]
                 segment.export(seg_path, format="wav")

@@ -119,7 +119,12 @@ def main() -> None:
         )
     prep_run_id = args.prep_run_id or new_prep_run_id()
     logs_dir = timestamped_prep_dir(configured_logs_dir, prep_run_id)
+    run_clips_dir = clips_dir / prep_run_id
     if args.start_stage <= 1:
+        if run_clips_dir.exists():
+            raise FileExistsError(
+                f"Preparation clips already exist and will not be overwritten: {run_clips_dir}"
+            )
         try:
             logs_dir.mkdir(parents=True, exist_ok=False)
         except FileExistsError as error:
@@ -140,6 +145,7 @@ def main() -> None:
             "annotations_dir": str(annotations_dir),
             "audio_root": str(audio_root),
             "clips_dir": str(clips_dir),
+            "resolved_clips_dir": str(run_clips_dir),
             "start_stage": args.start_stage,
             "stop_stage": args.stop_stage,
         }
@@ -149,6 +155,7 @@ def main() -> None:
         )
     print(f"Preparation run ID: {prep_run_id}")
     print(f"Preparation logs directory: {logs_dir}")
+    print(f"Preparation clips directory: {run_clips_dir}")
 
     audio_exts = args.audio_exts
     if audio_exts:
@@ -164,6 +171,7 @@ def main() -> None:
             annotations_dir=str(annotations_dir),
             audio_root=str(audio_root),
             clips_dir=str(clips_dir),
+            prep_run_id=prep_run_id,
             include_tier_regex=args.include_tier_regex,
             exclude_tier_regex=args.exclude_tier_regex,
             exclude_annotation_path_regex=args.exclude_annotation_path_regex,
